@@ -8,8 +8,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-cormorant: var(--font-cormorant);
+  --font-mulish: var(--font-mulish);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -23,4 +23,16 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Without this, clip-path won't animate smoothly */
+.scene-sticky {
+  will-change: clip-path;
+  transform: translateZ(0);   /* force GPU layer */
+  backface-visibility: hidden;
+}
+
+.scene-image-wrap {
+  will-change: transform;
+  transform: translateZ(0);
 }
