@@ -63,18 +63,32 @@ export function useBleedTransition(activeIndex: number) {
           video.playsInline = true;
           video.autoplay = true;
           
-          video.onloadeddata = () => {
+          // Crucial for strict browsers like Safari
+          video.setAttribute('muted', 'true');
+          video.setAttribute('playsinline', 'true');
+          video.setAttribute('webkit-playsinline', 'true');
+          video.setAttribute('autoplay', 'true');
+          
+          const handleLoad = () => {
             const texture = new THREE.VideoTexture(video);
             texture.generateMipmaps = false;
             texture.minFilter = THREE.LinearFilter;
             texture.magFilter = THREE.LinearFilter;
             texture.colorSpace = THREE.SRGBColorSpace;
-            // Artificial progress update since video loading is not tracked automatically by LoadingManager this way
             manager.itemStart(sec.mediaUrl);
             manager.itemEnd(sec.mediaUrl);
             resolve(texture);
           };
+
+          video.onloadeddata = handleLoad;
+          video.onerror = () => {
+            console.error("Failed to load video:", sec.mediaUrl);
+            manager.itemStart(sec.mediaUrl);
+            manager.itemEnd(sec.mediaUrl);
+            resolve(new THREE.Texture()); // prevent infinite hang
+          };
           
+          video.load();
           video.play().catch(e => console.warn("Video play blocked:", e));
         } else {
           manager.itemStart(sec.mediaUrl);
