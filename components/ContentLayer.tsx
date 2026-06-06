@@ -43,7 +43,7 @@ export default function ContentLayer({ activeIndex }: ContentLayerProps) {
     const currentChars = currentSec.querySelectorAll('.anim-char');
     const currentTypeChars = currentSec.querySelectorAll('.type-char');
 
-    gsap.to([currentTexts, currentChars, currentTypeChars], {
+    gsap.to([...Array.from(currentTexts), ...Array.from(currentChars), ...Array.from(currentTypeChars)], {
       opacity: 0,
       y: -60,
       duration: 0.6,
